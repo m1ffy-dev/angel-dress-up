@@ -37,30 +37,59 @@
                 flex-direction: row;
                 align-items: flex-start;
                 gap: 24px;
+                zoom: 1.2;
             }
 
-            #base {
-                width: 100%;
-                height: 100%;
-                object-fit: contain;
-            }
 
             #stage {
                 width: 260px;
-                height: 370px;
+                height: 390px;
                 background: #fff;
                 border: 1px solid #000;
+                position: relative;
             }
 
-            #skin-options {
-                display: grid;
-                grid-template-columns: repeat(3, 140px);
+            .layer{
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+
+            }
+
+
+            .layer[hidden] {
+                display: none;
+            }
+
+            #tabs {
+                display: flex;
                 gap: 10px;
+                margin-bottom: 10px;
             }
 
-            .skin-btn {
-                width: 140px;
-                height: 180px;
+            #tabs button {
+                padding: 8px 16px;
+                border: 1px solid #000;
+                background-color: #fff;
+                cursor: pointer;
+            }
+
+            #tabs button.active {
+                background-color: #000;
+                color: #fff;
+            }
+
+            #options {
+                display: grid;
+                grid-template-columns: repeat(3, 80px);
+                gap: 8px;
+            }
+
+            .item-btn {
+                width: 80px;
+                height: 120px;
                 border: 1px solid #000;
                 background-color: #fff;
                 background-size: contain;
@@ -69,10 +98,11 @@
                 cursor: pointer;
             }
 
-            .skin-btn.selected {
-                outline: 3px solid #fff;
+            .item-btn.selected {
+                border: 3px solid #000;
             }
 
+          
 
 
         </style>
@@ -84,44 +114,128 @@
 
         <div class="app">
             <div id="stage">
-                <img id="base" src="assets/skin5.png" alt="angel">
+                <img class="layer" id="layer-base" alt="">
+                <img class="layer" id="layer-bangs" alt="">
             </div>
 
-            <div id="skin-options"></div>
+            <div class="shop">
+                <div id="tabs"></div>
+                <div id="options"></div>
+            </div>
         </div>
 
 
 
         <script>
-            const SKIN_TONES = [
-                {name: "Skin 1", src: "assets/skin1.png"},
-                {name: "Skin 2", src: "assets/skin2.png"},
-                {name: "Skin 3", src: "assets/skin3.png"},
-                {name: "Skin 4", src: "assets/skin4.png"},
-                {name: "Skin 5", src: "assets/skin5.png"},
-            ];
+            const CATEGORIES = [
+                {
+                    id: "base",
+                    label: "Skin Tone",
+                    layer: "layer-base",
+                    none: false,
+                    items: [ 
+                    {name: "Skin 1", src: "assets/skin1.png"},
+                    {name: "Skin 2", src: "assets/skin2.png"},
+                    {name: "Skin 3", src: "assets/skin3.png"},
+                    {name: "Skin 4", src: "assets/skin4.png"},
+                    {name: "Skin 5", src: "assets/skin5.png"},
+                ],
+            },
+            {
+                id: "bangs",
+                label: "Bangs",
+                layer: "layer-bangs",
+                none: true,
+                items: [
+                    {name: "No Bangs", src: "assets/nobangs.png"},
+                    {name: "Bangs", src: "assets/bangs.png"},
+                    {name: "Curly Bangs", src: "assets/curlybangs.png"},
+                    {name: "Curtain Bangs", src: "assets/curtainbangs.png"},
+                    {name: "Edges", src: "assets/edges.png"},
+                    {name: "Side Bangs", src: "assets/sidebangs.png"},    
+                ],
+            }
+        ];
 
-            const base = document.getElementById('base');
-            const skinoptionsEl = document.getElementById('skin-options');
+        const tabsEl = document.getElementById('tabs');
+        const optionsEl = document.getElementById('options');
 
-            SKIN_TONES.forEach((skin, index) => {
+        const chosen = {base: 0, bangs: -1};
+        let activeTab = "base";
+
+        function updateLayer(cat) {
+            const img = document.getElementById(cat.layer);
+            const item = cat.items[chosen[cat.id]];
+            if (item) {
+                img.src = item.src;
+                img.hidden = false;
+            } else {
+                img.src = "";
+                img.hidden = true;
+            }
+        }
+
+
+        function renderTabs() {
+            tabsEl.innerHTML = "";
+            CATEGORIES.forEach(cat => {
                 const btn = document.createElement('button');
-                btn.classList.add('skin-btn');
-                btn.style.backgroundImage = `url(${skin.src})`;
-                btn.title = skin.name;
-
-               btn.onclick = () => {
-                    base.src = skin.src;
-
-                    // Remove 'selected' class from all buttons
-                    document.querySelectorAll('.skin-btn').forEach(b => b.classList.remove('selected'));
-
-                    // Add 'selected' class to the clicked button
-                    btn.classList.add('selected');
+                btn.textContent = cat.label;
+                if (cat.id === activeTab) {
+                    btn.classList.add('active');
+                }
+                btn.onclick = () => {
+                    activeTab = cat.id;
+                    renderTabs();
+                    renderOptions();
                 };
-
-                skinoptionsEl.appendChild(btn);
+                tabsEl.appendChild(btn);
             });
+
+        }
+
+        function renderOptions() {
+            optionsEl.innerHTML = "";
+            const cat = CATEGORIES.find(c => c.id === activeTab);
+
+            if (cat.none) {
+                const noneBtn = document.createElement('button');
+                noneBtn.textContent = "None";
+                if (chosen[cat.id] === -1) {
+                    noneBtn.classList.add('selected');
+                }
+
+                noneBtn.onclick = () => {
+                    chosen[cat.id] = -1;
+                    updateLayer(cat);
+                    renderOptions();
+                };
+                optionsEl.appendChild(noneBtn);
+            }
+
+
+            cat.items.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.classList.add('item-btn');
+                btn.style.backgroundImage = `url(${item.src})`;
+                if (index === chosen[cat.id]) {
+                    btn.classList.add('selected');
+                }
+                btn.onclick = () => {
+                    chosen[cat.id] = index;
+                    updateLayer(cat);
+                    renderOptions();
+                };
+                optionsEl.appendChild(btn);
+            });
+        }
+
+
+
+        CATEGORIES.forEach(updateLayer);
+        renderTabs();
+        renderOptions();
+
 
         </script>
 
