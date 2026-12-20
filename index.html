@@ -114,8 +114,10 @@
 
         <div class="app">
             <div id="stage">
+                <img class="layer" id="layer-hair">
                 <img class="layer" id="layer-base" alt="">
                 <img class="layer" id="layer-bangs" alt="">
+                <img class="layer" id="layer-brows">
             </div>
 
             <div class="shop">
@@ -134,11 +136,11 @@
                     layer: "layer-base",
                     none: false,
                     items: [ 
-                    {name: "Skin 1", src: "assets/skin1.png"},
-                    {name: "Skin 2", src: "assets/skin2.png"},
-                    {name: "Skin 3", src: "assets/skin3.png"},
-                    {name: "Skin 4", src: "assets/skin4.png"},
-                    {name: "Skin 5", src: "assets/skin5.png"},
+                    {name: "Skin 1", src: "assets/skin-tones/skin1.png"},
+                    {name: "Skin 2", src: "assets/skin-tones/skin2.png"},
+                    {name: "Skin 3", src: "assets/skin-tones/skin3.png"},
+                    {name: "Skin 4", src: "assets/skin-tones/skin4.png"},
+                    {name: "Skin 5", src: "assets/skin-tones/skin5.png"},
                 ],
             },
             {
@@ -147,20 +149,50 @@
                 layer: "layer-bangs",
                 none: true,
                 items: [
-                    {name: "No Bangs", src: "assets/nobangs.png"},
-                    {name: "Bangs", src: "assets/bangs.png"},
-                    {name: "Curly Bangs", src: "assets/curlybangs.png"},
-                    {name: "Curtain Bangs", src: "assets/curtainbangs.png"},
-                    {name: "Edges", src: "assets/edges.png"},
-                    {name: "Side Bangs", src: "assets/sidebangs.png"},    
+                    {name: "No Bangs", src: "assets/fronthairs/nobangs.png"},
+                    {name: "Bangs", src: "assets/fronthairs/bangs.png"},
+                    {name: "Curly Bangs", src: "assets/fronthairs/curlybangs.png"},
+                    {name: "Curtain Bangs", src: "assets/fronthairs/curtainbangs.png"},
+                    {name: "Edges", src: "assets/fronthairs/edges.png"},
+                    {name: "Side Bangs", src: "assets/fronthairs/sidebangs.png"},  
+                    {name: "Front Locs", src: "assets/fronthairs/frontlocs.png"},
+                    {name: "Front Braids", src: "assets/fronthairs/frontbraids.png"}  
                 ],
+            },
+            {
+                id: "brows",
+                label: "Brows",
+                layer: "layer-brows",
+                none: true,
+                items: [
+                    {name: "Thin", src: "assets/brows/thinbrow.png"},
+                    {name: "Thick", src: "assets/brows/thickbrow.png"},
+                    {name: "Arch", src: "assets/brows/archbbrow.png"},
+                ],
+            },
+            {
+                id: "hair",
+                label: "Hair",
+                layer: "layer-hair",
+                none: true,
+                items: [
+                    {name: "Afro", src: "assets/Hair/afro.png"},
+                    {name: "Afro Buns", src: "assets/Hair/afrobuns.png"},
+                    {name: "Braids", src: "assets/Hair/braids.png"},
+                    {name: "Locs", src: "assets/Hair/locs.png"},
+                    {name: "Curly", src: "assets/Hair/curly.png"},
+                    {name: "Wavy", src: "assets/Hair/wavy.png"},
+                    {name: "Straight", src: "assets/Hair/straight.png"},
+                    {name: "Ponytail", src: "assets/Hair/ponytail.png"}
+
+                ]
             }
         ];
 
         const tabsEl = document.getElementById('tabs');
         const optionsEl = document.getElementById('options');
 
-        const chosen = {base: 0, bangs: -1};
+        const chosen = {base: 0, bangs: -1, brows: -1, hair: -1};
         let activeTab = "base";
 
         function updateLayer(cat) {
