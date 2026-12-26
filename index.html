@@ -67,13 +67,20 @@
                 display: flex;
                 gap: 10px;
                 margin-bottom: 10px;
+                width: 390px;
+                overflow-x: auto;
+                padding-bottom: 6px;
             }
 
             #tabs button {
-                padding: 8px 16px;
+                width: 90px;
+                min-width: 90px;
+                flex-shrink: 0;
+                padding: 8px 0;
                 border: 1px solid #000;
                 background-color: #fff;
                 cursor: pointer;
+                white-space: nowrap;
             }
 
             #tabs button.active {
@@ -83,13 +90,13 @@
 
             #options {
                 display: grid;
-                grid-template-columns: repeat(3, 80px);
+                grid-template-columns: repeat(4, 90px);
                 gap: 8px;
             }
 
             .item-btn {
-                width: 80px;
-                height: 120px;
+                width: 90px;
+                height: 135px;
                 border: 1px solid #000;
                 background-color: #fff;
                 background-size: contain;
@@ -117,8 +124,9 @@
                 <img class="layer" id="layer-hair">
                 <img class="layer" id="layer-base" alt="">
                 <img class="layer" id="layer-makeup">
-                <img class="layer" id="layer-bangs" alt="">
                 <img class="layer" id="layer-brows">
+                <img class="layer" id="layer-bangs" alt="">
+                <img class="layer" id="layer-dress" alt="">
                 
             </div>
 
@@ -200,13 +208,25 @@
                     {name: "toasty makeup", src: "assets/makeup/toasty.png"},
                     {name: "white glitter makeup", src: "assets/makeup/whiteglitter.png"},
                 ]
+            },
+            {
+                id: "outfits",
+                label: "Dresses",
+                layer: "layer-dress",
+                none: false,
+                items: [
+                    {name: "golden", src: "assets/dresses/golden.png"},
+                    {name: "babydoll", src: "assets/dresses/babydoll.png"},
+                    {name: "feather", src: "assets/dresses/feather.png"},
+                    {name: "corset", src: "assets/dresses/corset.png"},                    
+                ]
             }
         ];
 
         const tabsEl = document.getElementById('tabs');
         const optionsEl = document.getElementById('options');
 
-        const chosen = {base: 0, bangs: -1, brows: -1, hair: -1};
+        const chosen = {base: 0, bangs: -1, brows: -1, hair: -1, makeup: -1, dresses: 0};
         let activeTab = "base";
 
         function updateLayer(cat) {
