@@ -121,6 +121,7 @@
 
         <div class="app">
             <div id="stage">
+                <img class="layer" id="layer-wings">
                 <img class="layer" id="layer-hair">
                 <img class="layer" id="layer-base" alt="">
                 <img class="layer" id="layer-makeup">
@@ -247,13 +248,26 @@
                     {name: "lace gloves", src: "assets/gloves/lace.png"},
                     {name: "silk gloves", src: "assets/gloves/silk.png"},
                 ]
+            },
+            {
+                id: "wings",
+                label: "Wings",
+                layer: "layer-wings",
+                none: false,
+                items: [
+                    {name: "gold wings", src: "assets/wings/gold.png"},
+                    {name: "big feather wings", src: "assets/wings/bigfeather.png"},
+                    {name: "small white wings", src: "assets/wings/smallwhite.png"},
+
+
+                ]
             }
         ];
 
         const tabsEl = document.getElementById('tabs');
         const optionsEl = document.getElementById('options');
 
-        const chosen = {base: 0, bangs: -1, brows: -1, hair: -1, makeup: -1, dresses: 0, socks: -1, gloves: -1};
+        const chosen = {base: 0, bangs: -1, brows: -1, hair: -1, makeup: -1, dresses: 0, socks: -1, gloves: -1, wings: 0};
         let activeTab = "base";
 
         function updateLayer(cat) {
