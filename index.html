@@ -128,6 +128,7 @@
                 <img class="layer" id="layer-bangs" alt="">
                 <img class="layer" id="layer-socks" alt="">
                 <img class="layer" id="layer-dress" alt="">
+                <img class="layer" id="layer-gloves" alt="">
                 
             </div>
 
@@ -233,13 +234,26 @@
                     {name: "stockings", src: "assets/socks/stockings.png"},
                     {name: "thigh highs", src: "assets/socks/thighhighs.png"}
                 ]
+            },
+            {
+                id: "Hand Accessories",
+                label: "Gloves",
+                layer: "layer-gloves",
+                none: true,
+                items: [
+                    {name: "gold arm cuff", src: "assets/gloves/armcuff.png"},
+                    {name: "feather wrist", src: "assets/gloves/feathers.png"},
+                    {name: "sheer gloves", src: "assets/gloves/gloves.png"},
+                    {name: "lace gloves", src: "assets/gloves/lace.png"},
+                    {name: "silk gloves", src: "assets/gloves/silk.png"},
+                ]
             }
         ];
 
         const tabsEl = document.getElementById('tabs');
         const optionsEl = document.getElementById('options');
 
-        const chosen = {base: 0, bangs: -1, brows: -1, hair: -1, makeup: -1, dresses: 0};
+        const chosen = {base: 0, bangs: -1, brows: -1, hair: -1, makeup: -1, dresses: 0, socks: -1, gloves: -1};
         let activeTab = "base";
 
         function updateLayer(cat) {
