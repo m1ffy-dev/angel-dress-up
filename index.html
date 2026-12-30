@@ -73,6 +73,7 @@
             }
 
             #tabs button {
+                font-family: 'Courier New', Courier, monospace;
                 width: 90px;
                 min-width: 90px;
                 flex-shrink: 0;
@@ -109,6 +110,26 @@
                 border: 3px solid #000;
             }
 
+
+            #clear {
+                display: block;
+                margin-top: 14px;
+                width: 190px;            
+                padding: 8px 0;
+                border: 1px solid #000;
+                background-color: #fff;
+                cursor: pointer;
+                font-family: 'Courier New';
+                display: flex;
+                justify-content: center; 
+                align-items: center;;
+            }
+
+            #clear:hover {
+                background-color: #c3c3c3;
+                color: #3a3a3a;
+            }
+
           
 
 
@@ -126,16 +147,18 @@
                 <img class="layer" id="layer-base" alt="">
                 <img class="layer" id="layer-makeup">
                 <img class="layer" id="layer-brows">
-                <img class="layer" id="layer-bangs" alt="">
                 <img class="layer" id="layer-socks" alt="">
-                <img class="layer" id="layer-dress" alt="">
                 <img class="layer" id="layer-gloves" alt="">
+                <img class="layer" id="layer-bangs" alt="">
+                <img class="layer" id="layer-dress" alt="">
+             
                 
             </div>
 
             <div class="shop">
                 <div id="tabs"></div>
                 <div id="options"></div>
+                <div id="clear">Clear</div>
             </div>
         </div>
 
@@ -184,7 +207,7 @@
             },
             {
                 id: "hair",
-                label: "Hair",
+                label: "hair",
                 layer: "layer-hair",
                 none: true,
                 items: [
@@ -215,7 +238,7 @@
                 id: "outfits",
                 label: "Dresses",
                 layer: "layer-dress",
-                none: false,
+                none: true,
                 items: [
                     {name: "golden", src: "assets/dresses/golden.png"},
                     {name: "babydoll", src: "assets/dresses/babydoll.png"},
@@ -253,7 +276,7 @@
                 id: "wings",
                 label: "Wings",
                 layer: "layer-wings",
-                none: false,
+                none: true,
                 items: [
                     {name: "gold wings", src: "assets/wings/gold.png"},
                     {name: "big feather wings", src: "assets/wings/bigfeather.png"},
@@ -267,7 +290,7 @@
         const tabsEl = document.getElementById('tabs');
         const optionsEl = document.getElementById('options');
 
-        const chosen = {base: 0, bangs: -1, brows: -1, hair: -1, makeup: -1, dresses: 0, socks: -1, gloves: -1, wings: 0};
+        const chosen = {base: 0, bangs: -1, brows: -1, hair: -1, makeup: -1, outfits: -1, socks: -1, gloves: -1, wings: -1};
         let activeTab = "base";
 
         function updateLayer(cat) {
@@ -320,6 +343,9 @@
                 optionsEl.appendChild(noneBtn);
             }
 
+            
+
+
 
             cat.items.forEach((item, index) => {
                 const btn = document.createElement('button');
@@ -338,6 +364,15 @@
         }
 
 
+        document.getElementById('clear').onclick = () => {
+                CATEGORIES.forEach(cat =>
+                    {if (cat.id != "base") {
+                        chosen[cat.id] = -1;
+                        updateLayer(cat);
+                    }
+                });
+                renderOptions();
+            };
 
         CATEGORIES.forEach(updateLayer);
         renderTabs();
