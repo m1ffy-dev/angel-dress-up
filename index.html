@@ -110,22 +110,26 @@
                 border: 3px solid #000;
             }
 
-
-            #clear {
-                display: block;
+             .actions {
+                display: flex;
+                gap: 10px;
                 margin-top: 14px;
+            }
+
+
+            #clear, #download {
                 width: 190px;            
                 padding: 8px 0;
                 border: 1px solid #000;
                 background-color: #fff;
                 cursor: pointer;
-                font-family: 'Courier New';
+                font-family: 'Courier New', Courier, monospace;
                 display: flex;
                 justify-content: center; 
                 align-items: center;;
             }
 
-            #clear:hover {
+            #clear:hover, #download:hover {
                 background-color: #c3c3c3;
                 color: #3a3a3a;
             }
@@ -171,6 +175,7 @@
 
         <div class="app">
             <div id="stage">
+                <img class="layer" id="layer-bg">
                 <img class="layer" id="layer-wings">
                 <img class="layer" id="layer-hair">
                 <img class="layer" id="layer-base" alt="">
@@ -186,9 +191,14 @@
             <div class="shop">
                 <div id="tabs"></div>
                 <div id="options"></div>
-                <div id="clear">Clear</div>
+            
+                <div class="actions">
+                    <button id="clear">Clear</button>
+                    <button id="download">Download</button>
+                </div>
+               
             </div>
-        </div>
+
 
 
 
@@ -276,7 +286,7 @@
                 ]
             },
             {
-                id: "Socks",
+                id: "socks",
                 label: "Socks",
                 layer: "layer-socks",
                 none: true,
@@ -288,7 +298,7 @@
                 ]
             },
             {
-                id: "Hand Accessories",
+                id: "gloves",
                 label: "Gloves",
                 layer: "layer-gloves",
                 none: true,
@@ -313,7 +323,7 @@
             },
             {
                 id: "shoes",
-                label: "shoes",
+                label: "Shoes",
                 layer: "layer-shoes",
                 none: true,
                 items: [
@@ -323,13 +333,31 @@
                      {name: "white chunky", src: "assets/shoes/white chunky.png"},
                      {name: "wing heels", src: "assets/shoes/wing heels.png"},
                 ]
+            },
+            {
+                id: "bg",
+                label: "Background",
+                layer: "layer-bg",
+                items: [
+                    {name: "feather", src: "assets/backgrounds/feather.jpg"},
+                    {name: "b&w", src: "assets/backgrounds/black and white.png"},
+                    {name: "black lace", src: "assets/backgrounds/black lace.jpg"},
+                    {name: "plain black", src: "assets/backgrounds/black.png"},
+                    {name: "deer print", src: "assets/backgrounds/deer print.jpg"},
+                    {name: "glitter", src: "assets/backgrounds/glitter.jpg"},
+                    {name: "pink and white", src: "assets/backgrounds/pink and white.png"},
+                    {name: "pink lace", src: "assets/backgrounds/pink lace.jpg"},
+                    {name: "polka dots", src: "assets/backgrounds/polka dots b&w.png"},
+                    {name: "white lace", src: "assets/backgrounds/white lace.jpg"},
+                    {name: "yellow", src: "assets/backgrounds/yellow.png"},
+                ]
             }
         ];
 
         const tabsEl = document.getElementById('tabs');
         const optionsEl = document.getElementById('options');
 
-        const chosen = {base: 0, bangs: -1, brows: -1, hair: -1, makeup: -1, outfits: -1, socks: -1, gloves: -1, wings: -1};
+        const chosen = {base: 0, bangs: -1, brows: -1, hair: -1, makeup: -1, outfits: -1, socks: -1, gloves: -1, wings: -1, shoes: -1, background: 0};
         let activeTab = "base";
 
         function updateLayer(cat) {
@@ -389,7 +417,7 @@
             cat.items.forEach((item, index) => {
                 const btn = document.createElement('button');
                 btn.classList.add('item-btn');
-                btn.style.backgroundImage = `url(${item.src})`;
+                btn.style.backgroundImage = `url("${item.src}")`;
                 if (index === chosen[cat.id]) {
                     btn.classList.add('selected');
                 }
@@ -412,6 +440,33 @@
                 });
                 renderOptions();
             };
+
+        document.getElementById('download').onclick = () => {
+                // every visible layer, in stacking order (top of the HTML = furthest back)
+                const layers = [...document.querySelectorAll('#stage .layer')]
+                    .filter(img => !img.hidden);
+
+                // use the skin image's real size so nothing gets squashed
+                const base = document.getElementById('layer-base');
+                const w = base.naturalWidth;
+                const h = base.naturalHeight;
+
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+
+                ctx.fillStyle = "#fff";            // delete these two lines for a transparent PNG
+                ctx.fillRect(0, 0, w, h);
+
+                layers.forEach(img => ctx.drawImage(img, 0, 0, w, h));
+
+                const a = document.createElement('a');
+                a.download = "my-angel.png";
+                a.href = canvas.toDataURL("image/png");
+                a.click();
+            };
+        
 
         CATEGORIES.forEach(updateLayer);
         renderTabs();
