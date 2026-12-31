@@ -5,5 +5,6 @@ A dreamy dress up game where you style your own angel. Pick a skin tone, hair, m
 accessories and wings, then download your finished look as an image
 
 **COMING SOON**
-🪽 hair colour swatches
-🪽 hair accessories
+-🪽 hair colour swatches
+
+-🪽 hair accessories
